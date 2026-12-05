@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>电子票根 · 2026 计算机学院迎新晚会</title>
+<style>
+  :root{
+    --navy-950:#040b1a;
+    --navy-900:#07142c;
+    --navy-800:#0a1e40;
+    --navy-700:#122c5c;
+    --gold:#d9b45c;
+    --gold-2:#f2d98c;
+    --gold-dim:#a8894a;
+    --teal:#3ec6b8;
+    --teal-deep:#1e7f8c;
+    --blue-wave:#2563eb;
+    --ivory:#f7f1de;
+    --ivory-dim:#d8d2bd;
+    --muted:#9fb0cc;
+    --line:rgba(217,180,92,.35);
+    --card-shadow:0 30px 70px rgba(0,0,0,.55), 0 8px 24px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(38,99,235,.32) 0%, transparent 55%),
+      radial-gradient(800px 520px at 90% 10%, rgba(62,198,184,.20) 0%, transparent 55%),
+      radial-gradient(700px 600px at 50% 110%, rgba(217,180,92,.14) 0%, transparent 55%),
+      linear-gradient(180deg, #0a1a3a 0%, var(--navy-950) 100%);
+    color:var(--ivory);
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+  /* slow-moving aurora wash behind everything */
+  body::before{
+    content:""; position:fixed; inset:-20% -10%; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(420px 220px at 18% 22%, rgba(62,198,184,.16), transparent 70%),
+      radial-gradient(520px 260px at 82% 18%, rgba(43,125,224,.18), transparent 70%),
+      radial-gradient(460px 300px at 50% 88%, rgba(217,180,92,.10), transparent 70%);
+    animation:aurora 11s ease-in-out infinite alternate;
+  }
+  @keyframes aurora{
+    from{transform:translateX(-14px) translateY(0) scale(1); opacity:.85}
+    to{transform:translateX(14px) translateY(-10px) scale(1.04); opacity:1}
+  }
+  button{font-family:inherit; min-height:44px; cursor:pointer}
+
+  /* ambient dust */
+  .dust{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+  .dust i{position:absolute; width:3px;height:3px;border-radius:50%; background:var(--gold-2); opacity:0; animation:floatUp linear infinite}
+  .dust i:nth-child(1){left:8%; bottom:-10px; animation-duration:11s; animation-delay:0s}
+  .dust i:nth-child(2){left:18%; bottom:-10px; animation-duration:14s; animation-delay:2s; width:2px;height:2px}
+  .dust i:nth-child(3){left:32%; bottom:-10px; animation-duration:10s; animation-delay:5s}
+  .dust i:nth-child(4){left:55%; bottom:-10px; animation-duration:13s; animation-delay:1s; width:2px;height:2px}
+  .dust i:nth-child(5){left:68%; bottom:-10px; animation-duration:12s; animation-delay:4s}
+  .dust i:nth-child(6){left:82%; bottom:-10px; animation-duration:15s; animation-delay:3s; width:2px;height:2px}
+  .dust i:nth-child(7){left:92%; bottom:-10px; animation-duration:10s; animation-delay:6s}
+  .dust i:nth-child(8){left:44%; bottom:-10px; animation-duration:16s; animation-delay:7s; width:2px;height:2px}
+  .dust i:nth-child(9){left:12%; bottom:-10px; animation-duration:9s; animation-delay:1.5s; background:var(--teal); box-shadow:0 0 8px rgba(62,198,184,.9)}
+  .dust i:nth-child(10){left:26%; bottom:-10px; animation-duration:12s; animation-delay:6s; box-shadow:0 0 8px rgba(242,217,140,.9)}
+  .dust i:nth-child(11){left:48%; bottom:-10px; animation-duration:9.5s; animation-delay:3.5s; background:#fff}
+  .dust i:nth-child(12){left:62%; bottom:-10px; animation-duration:11.5s; animation-delay:8s; background:var(--teal); box-shadow:0 0 8px rgba(62,198,184,.9)}
+  .dust i:nth-child(13){left:76%; bottom:-10px; animation-duration:10.5s; animation-delay:.8s; box-shadow:0 0 10px rgba(242,217,140,1)}
+  .dust i:nth-child(14){left:88%; bottom:-10px; animation-duration:13.5s; animation-delay:5.5s; background:#fff}
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0); opacity:0}
+    12%{opacity:.75}
+    85%{opacity:.4}
+    100%{transform:translateY(-105dvh) translateX(18px); opacity:0}
+  }
+
+  .wrap{
+    position:relative; z-index:1;
+    max-width:520px; margin:0 auto;
+    padding:28px 18px 36px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+
+  .intro{text-align:center; margin-bottom:20px; animation:rise .7s ease both}
+  .intro .en{
+    font-family:"Cormorant Garamond","Times New Roman",serif; font-style:italic;
+    color:var(--gold-2); font-size:15px; letter-spacing:.14em; margin:0 0 6px;
+    text-shadow:0 0 18px rgba(242,217,140,.45);
+  }
+  .intro h1{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:900;
+    font-size:28px; line-height:1.25; margin:0; color:#fff;
+    text-shadow:0 0 24px rgba(62,198,184,.35), 0 2px 18px rgba(217,180,92,.35);
+  }
+  .intro p{margin:8px 0 0; color:var(--muted); font-size:13.5px; line-height:1.6}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+
+  /* ---------- flip scene ---------- */
+  .scene{
+    width:100%; max-width:430px;
+    perspective:1800px;
+    animation:rise .7s .08s ease both;
+  }
+  .ticket{
+    position:relative; width:100%;
+    height:min(950px, calc(100dvh + 110px));
+    min-height:760px;
+    transform-style:preserve-3d;
+    transition:transform .95s cubic-bezier(.22,.75,.25,1);
+    --mx:50%; --my:38%;
+  }
+  /* halo glow sitting behind the ticket */
+  .ticket::before{
+    content:""; position:absolute; inset:-14px; z-index:-1; border-radius:30px;
+    background:conic-gradient(from 120deg, rgba(217,180,92,.55), rgba(62,198,184,.5), rgba(43,125,224,.5), rgba(217,180,92,.55));
+    filter:blur(22px); opacity:.55;
+    animation:haloPulse 4.5s ease-in-out infinite;
+  }
+  @keyframes haloPulse{0%,100%{opacity:.42; transform:scale(.985)} 50%{opacity:.68; transform:scale(1.015)}}
+  .ticket.just-generated::before{animation:haloBurst .9s ease both}
+  @keyframes haloBurst{0%{opacity:.5; transform:scale(.98)} 35%{opacity:1; transform:scale(1.05)} 100%{opacity:.55; transform:scale(1)}}
+  .ticket.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute; inset:0;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:var(--card-shadow), 0 0 0 1px rgba(242,217,140,.12), 0 0 44px rgba(62,198,184,.14), inset 0 1px 0 rgba(255,255,255,.14);
+    border:1px solid rgba(242,217,140,.5);
+    background:linear-gradient(168deg, #122c5e 0%, #0a1e40 42%, #050f22 100%);
+    display:flex; flex-direction:column;
+  }
+  /* holographic foil that follows the pointer / tilt */
+  .holo{
+    position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:screen; opacity:.9;
+    background:
+      radial-gradient(340px 340px at var(--mx) var(--my), rgba(255,255,255,.20), rgba(242,217,140,.10) 38%, transparent 68%),
+      linear-gradient(115deg, transparent 22%, rgba(62,198,184,.10) 38%, rgba(242,217,140,.13) 50%, rgba(43,125,224,.10) 62%, transparent 78%);
+    background-size:100% 100%, 220% 220%;
+    animation:foilShift 7s ease-in-out infinite alternate;
+  }
+  @keyframes foilShift{from{background-position:0 0, 0% 0} to{background-position:0 0, 100% 100%}}
+  /* spark burst on generate */
+  .sparks{position:absolute; inset:0; z-index:5; pointer-events:none; overflow:visible}
+  .sparks i{
+    position:absolute; left:50%; top:42%; width:7px; height:7px; border-radius:50%;
+    background:var(--gold-2); box-shadow:0 0 10px rgba(242,217,140,.95);
+    animation:sparkFly .95s cubic-bezier(.15,.8,.3,1) forwards;
+  }
+  .sparks i:nth-child(3n){background:var(--teal); box-shadow:0 0 10px rgba(62,198,184,.95)}
+  .sparks i:nth-child(4n){background:#fff; width:5px; height:5px}
+  @keyframes sparkFly{
+    from{transform:translate(0,0) scale(1); opacity:1}
+    to{transform:translate(var(--dx), var(--dy)) scale(.2); opacity:0}
+  }
+  /* Front needs its own explicit transform: in several phone webviews a
+     face without one ignores backface-visibility once the card rotates,
+     so the front shows through mirrored on top of the back. */
+  .face.front{transform:rotateY(0deg) translateZ(0); -webkit-transform:rotateY(0deg) translateZ(0)}
+  .face.back{transform:rotateY(180deg) translateZ(0); -webkit-transform:rotateY(180deg) translateZ(0)}
+  /* Belt-and-braces on top of backface-visibility: hard-hide whichever face
+     is turned away, swapping exactly at the edge-on midpoint of the flip
+     (half of the .95s transition), so a webview that drops backface culling
+     can never render the hidden face mirrored over the visible one. */
+  .ticket .face.front{visibility:visible; pointer-events:auto}
+  .ticket .face.back{visibility:hidden; pointer-events:none}
+  .ticket.flipped .face.front{visibility:hidden; pointer-events:none; transition:visibility 0s linear .47s}
+  .ticket.flipped .face.back{visibility:visible; pointer-events:auto; transition:visibility 0s linear .47s}
+  .ticket:not(.flipped) .face.front{transition:visibility 0s linear .47s}
+  .ticket:not(.flipped) .face.back{transition:visibility 0s linear .47s}
+
+  /* shimmer sweep on front — loops so the foil keeps catching light */
+  .face.front::after, .face.back::after{
+    content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.10) 44%, rgba(242,217,140,.20) 50%, rgba(255,255,255,.08) 56%, transparent 68%);
+    transform:translateX(-130%);
+    animation:sweep 5.2s ease-in-out infinite;
+  }
+  .face.back::after{animation-delay:2.6s}
+  @keyframes sweep{0%{transform:translateX(-130%)} 38%,100%{transform:translateX(130%)}}
+
+  .ribbons{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+  .ribbons svg{position:absolute; display:block; filter:drop-shadow(0 0 10px rgba(62,198,184,.35)) drop-shadow(0 0 18px rgba(217,180,92,.18))}
+  .ribbons .top{top:-52px; right:-30px; width:125%; opacity:.95; animation:ribbonDrift 8s ease-in-out infinite alternate}
+  .ribbons .bottom{bottom:-18px; left:-30px; width:125%; opacity:1; animation:ribbonDrift 9s ease-in-out infinite alternate-reverse}
+  @keyframes ribbonDrift{from{transform:translateX(0) translateY(0)} to{transform:translateX(-8px) translateY(5px)}}
+  .face-inner{position:relative; z-index:2; display:flex; flex-direction:column; height:100%}
+
+  /* ---------- front ---------- */
+  .brand{
+    display:flex; align-items:center; gap:11px;
+    padding:18px 22px 0;
+  }
+  .brand .mark{flex:none; width:47px; height:40px}
+  .brand .bname{line-height:1.3}
+  .brand .bname strong{
+    display:block; font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:700;
+    font-size:16px; letter-spacing:.1em; color:#fff;
+  }
+  .brand .bname em{
+    display:block; font-style:normal; font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:600;
+    font-size:13px; letter-spacing:.14em; color:var(--gold-2); margin-top:2px;
+  }
+  .brand .bname span{display:block; font-size:9.5px; letter-spacing:.06em; color:var(--muted); margin-top:3px}
+  .brand .admit{
+    margin-left:auto; flex:none; text-align:right;
+    font-size:10px; letter-spacing:.22em; color:var(--gold-2); line-height:1.7;
+  }
+  .brand .admit b{display:block; font-size:11px; color:var(--gold)}
+
+  .gold-rule{
+    height:1px; margin:16px 22px 0;
+    background:linear-gradient(90deg, transparent, var(--gold) 22%, var(--gold) 78%, transparent);
+    opacity:.75; position:relative;
+  }
+  .gold-rule::after{
+    content:"◆"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    font-size:7px; color:var(--gold); background:#0a1c3d; padding:0 6px;
+  }
+
+  .hero{text-align:center; padding:20px 24px 4px; position:relative}
+  .hero::before,.hero::after{
+    content:"✦"; position:absolute; color:var(--gold-2); font-size:13px;
+    text-shadow:0 0 12px rgba(242,217,140,.95); animation:twinkle 2.4s ease-in-out infinite;
+  }
+  .hero::before{left:34px; top:54px}
+  .hero::after{right:34px; top:96px; animation-delay:1.1s; color:var(--teal); text-shadow:0 0 12px rgba(62,198,184,.95)}
+  @keyframes twinkle{0%,100%{opacity:.25; transform:scale(.75) rotate(0deg)} 50%{opacity:1; transform:scale(1.2) rotate(24deg)}}
+  .hero .year{
+    font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:600;
+    font-size:30px; letter-spacing:.34em; text-indent:.34em; color:var(--gold-2); margin:0;
+    text-shadow:0 0 20px rgba(242,217,140,.45);
+  }
+  .hero .year small{display:block; font-family:"Noto Sans SC",sans-serif; font-size:10.5px; letter-spacing:.42em; text-indent:.42em; color:var(--muted); margin-top:2px; font-weight:500}
+  .hero h2{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:900;
+    font-size:58px; line-height:1.12; margin:14px 0 0; color:#fff;
+    text-shadow:0 0 10px rgba(255,255,255,.35), 0 0 34px rgba(217,180,92,.5), 0 0 64px rgba(62,198,184,.28), 0 4px 24px rgba(0,0,0,.4);
+    animation:titleGlow 3.6s ease-in-out infinite;
+  }
+  @keyframes titleGlow{0%,100%{text-shadow:0 0 10px rgba(255,255,255,.3), 0 0 30px rgba(217,180,92,.42), 0 0 56px rgba(62,198,184,.22), 0 4px 24px rgba(0,0,0,.4)} 50%{text-shadow:0 0 14px rgba(255,255,255,.5), 0 0 44px rgba(217,180,92,.68), 0 0 78px rgba(62,198,184,.38), 0 4px 24px rgba(0,0,0,.4)}}
+  .hero h2 .thin{
+    font-weight:600;
+    background:linear-gradient(100deg, #a8894a 0%, var(--gold-2) 28%, #fff6d8 50%, var(--gold-2) 72%, #a8894a 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    animation:foilText 3.8s linear infinite;
+  }
+  @keyframes foilText{from{background-position:0% 0} to{background-position:220% 0}}
+  .hero .school-line{
+    margin:12px 0 0; font-size:13px; letter-spacing:.3em; text-indent:.3em; color:var(--ivory-dim);
+  }
+  .hero .tagline{
+    margin:14px auto 0; max-width:300px;
+    font-family:"Noto Serif SC","Songti SC","STSong",serif; font-size:14.5px; color:var(--gold-2); letter-spacing:.12em; line-height:1.7;
+  }
+  .hero .tagline::before,.hero .tagline::after{content:"—"; color:var(--gold-dim); margin:0 8px}
+
+  .chapters{
+    margin:16px 22px 0;
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;
+  }
+  .chapter-chip{
+    position:relative; overflow:hidden;
+    border:1px solid rgba(242,217,140,.42); border-radius:12px;
+    background:linear-gradient(165deg, rgba(62,198,184,.12), rgba(255,255,255,.04) 45%, rgba(217,180,92,.10));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 6px 18px rgba(0,0,0,.22);
+    padding:11px 6px 10px; text-align:center;
+  }
+  .chapter-chip::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%);
+    transform:translateX(-130%); animation:sweep 6.5s ease-in-out infinite;
+  }
+  .chapter-chip:nth-child(2)::after{animation-delay:1.4s}
+  .chapter-chip:nth-child(3)::after{animation-delay:2.8s}
+  .chapter-chip .no{font-size:10px; letter-spacing:.18em; color:var(--gold); display:block; margin-bottom:5px}
+  .chapter-chip .nm{font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:700; font-size:14.5px; color:#fff; display:block; line-height:1.35}
+  .chapter-chip .dot{color:var(--gold)}
+
+  .meta{
+    margin:14px 22px 0;
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    border-top:1px dashed rgba(217,180,92,.3);
+    border-bottom:1px dashed rgba(217,180,92,.3);
+  }
+  .meta div{padding:11px 4px}
+  .meta div:nth-child(odd){border-right:1px dashed rgba(217,180,92,.18)}
+  .meta div:nth-child(-n+2){border-bottom:1px dashed rgba(217,180,92,.18)}
+  .meta dt{font-size:10.5px; letter-spacing:.2em; color:var(--gold); margin:0 0 4px}
+  .meta dd{margin:0; font-size:13.5px; color:var(--ivory); font-weight:500; line-height:1.45}
+
+  .spacer{flex:1}
+
+  /* perforation + stub */
+  .perf{position:relative; height:0; margin:14px 0 0; border-top:2px dashed rgba(217,180,92,.45)}
+  .perf::before,.perf::after{
+    content:""; position:absolute; top:-11px; width:22px; height:22px; border-radius:50%;
+    background:var(--navy-950);
+  }
+  .perf::before{left:-12px}
+  .perf::after{right:-12px}
+  .stub{
+    padding:13px 22px 16px;
+    display:flex; align-items:center; gap:16px;
+    background:rgba(0,0,0,.18);
+  }
+  .stub .s-info{flex:1; min-width:0}
+  .stub .s-info .t1{font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:700; font-size:15px; color:#fff; margin:0}
+  .stub .s-info .t2{font-size:11.5px; color:var(--muted); margin:5px 0 0; line-height:1.6}
+  .stub .s-info .t2 b{color:var(--gold-2); font-weight:500}
+  .barcode{flex:none; text-align:center}
+  .barcode .bars{
+    position:relative; overflow:hidden;
+    width:104px; height:42px; border-radius:4px;
+    background:
+      repeating-linear-gradient(90deg,
+        #e9e2c8 0 2px, transparent 2px 5px,
+        #e9e2c8 5px 8px, transparent 8px 10px,
+        #e9e2c8 10px 11px, transparent 11px 15px,
+        #e9e2c8 15px 18px, transparent 18px 20px);
+    background-color:rgba(255,255,255,.06);
+    box-shadow:0 0 14px rgba(242,217,140,.16);
+    padding:0;
+  }
+  .barcode .bars::after{
+    content:""; position:absolute; left:0; right:0; height:2px; top:-4px;
+    background:linear-gradient(90deg, transparent, var(--teal), var(--gold-2), transparent);
+    box-shadow:0 0 10px rgba(62,198,184,.9);
+    animation:scan 2.8s ease-in-out infinite;
+  }
+  @keyframes scan{0%,100%{top:-4px; opacity:0} 12%{opacity:1} 50%{top:44px; opacity:1} 88%{opacity:1} 99%{top:-4px; opacity:0}}
+  .barcode span{display:block; margin-top:6px; font-size:10px; letter-spacing:.28em; color:var(--muted)}
+
+  .flip-hint{
+    position:relative; z-index:2;
+    margin:0; padding:13px 16px 16px; text-align:center;
+    font-size:12.5px; color:var(--gold-2); letter-spacing:.1em;
+    background:transparent; border:0; width:100%;
+  }
+  .flip-hint .arrow{display:inline-block; animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)}}
+
+  /* ---------- back ---------- */
+  .back-head{
+    padding:22px 22px 0; text-align:center; flex:none;
+  }
+  .back-head .en{font-family:"Cormorant Garamond","Times New Roman",serif; font-style:italic; font-size:14px; letter-spacing:.2em; color:var(--gold-2); margin:0}
+  .back-head h2{font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:900; font-size:30px; margin:6px 0 0; color:#fff}
+  .back-head p{margin:7px 0 0; font-size:12px; color:var(--muted); letter-spacing:.14em}
+  .back-scroll{
+    flex:1; overflow-y:auto;
+    padding:6px 22px 10px; margin-top:8px;
+    scrollbar-width:thin; scrollbar-color:rgba(217,180,92,.4) transparent;
+  }
+  .back-scroll::-webkit-scrollbar{width:4px}
+  .back-scroll::-webkit-scrollbar-thumb{background:rgba(217,180,92,.4); border-radius:4px}
+
+  .prog{margin-top:14px}
+  .prog-head{
+    display:flex; align-items:baseline; gap:10px; margin-bottom:8px;
+  }
+  .prog-head .k{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:900; font-size:18.5px; color:var(--gold-2); white-space:nowrap;
+  }
+  .prog-head .line{flex:1; height:1px; background:linear-gradient(90deg, rgba(217,180,92,.6), transparent); transform:translateY(-3px)}
+  .prog-head .cnt{font-size:11px; color:var(--muted); white-space:nowrap}
+  .prog ol{list-style:none; margin:0; padding:0; counter-reset:item}
+  .prog li{
+    display:flex; align-items:baseline; gap:11px;
+    padding:7.5px 2px; border-bottom:1px solid rgba(255,255,255,.055);
+    font-size:14.5px; line-height:1.55;
+  }
+  .prog li:last-child{border-bottom:0}
+  .prog li .idx{
+    flex:none; width:20px; text-align:right;
+    font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:600; font-size:14px; color:var(--gold-dim);
+  }
+  .prog li .name{color:var(--ivory); font-weight:500}
+  .prog li .name .work{font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:700; color:#fff}
+  .prog li .by{display:block; font-size:11.5px; color:var(--muted); margin-top:1px}
+  .prog li.event .name{color:var(--gold-2); font-size:13px; letter-spacing:.06em}
+  .prog li.event .tag{
+    flex:none; margin-left:auto; font-size:10px; letter-spacing:.14em;
+    color:var(--gold); border:1px solid rgba(217,180,92,.4); border-radius:99px; padding:2px 8px;
+    transform:translateY(-1px);
+  }
+  .opening-card{
+    border:1px solid rgba(242,217,140,.48); border-radius:14px;
+    background:linear-gradient(120deg, rgba(62,198,184,.16), rgba(217,180,92,.10));
+    box-shadow:0 0 22px rgba(62,198,184,.14), inset 0 1px 0 rgba(255,255,255,.12);
+    padding:14px 16px;
+  }
+  .opening-card .k{font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:900; font-size:17px; color:var(--gold-2); margin:0}
+  .opening-card .w{font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:700; font-size:16.5px; color:#fff; margin:7px 0 0}
+  .opening-card .b{font-size:12.5px; color:var(--ivory-dim); margin:4px 0 0}
+  .back-foot{
+    flex:none; padding:12px 22px 18px; text-align:center;
+    border-top:1px dashed rgba(217,180,92,.3); background:rgba(0,0,0,.18);
+  }
+  .back-foot p{margin:0 0 10px; font-size:11.5px; color:var(--muted); line-height:1.6}
+  .back-foot p b{color:var(--gold-2); font-weight:500}
+
+  /* ---------- generate form ---------- */
+  .gen-panel{
+    position:relative; overflow:hidden;
+    width:100%; max-width:430px; margin-bottom:20px;
+    border:1px solid rgba(242,217,140,.48); border-radius:16px;
+    background:linear-gradient(165deg, rgba(18,44,92,.82), rgba(7,20,44,.92));
+    box-shadow:0 16px 40px rgba(0,0,0,.35), 0 0 28px rgba(62,198,184,.12), inset 0 1px 0 rgba(255,255,255,.10);
+    padding:18px 18px 16px;
+    animation:rise .7s .04s ease both;
+  }
+  .gen-panel::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.07) 50%, transparent 65%);
+    transform:translateX(-130%); animation:sweep 7s ease-in-out infinite;
+  }
+  .gen-panel h2{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:900; font-size:19px;
+    color:#fff; margin:0; line-height:1.35;
+  }
+  .gen-panel h2 span{color:var(--gold-2)}
+  .gen-panel .lead{margin:7px 0 0; font-size:12.5px; color:var(--muted); line-height:1.7}
+  .field{margin-top:13px}
+  .field label{display:block; font-size:12px; letter-spacing:.14em; color:var(--gold); margin-bottom:6px; font-weight:700}
+  .field label small{letter-spacing:0; color:var(--muted); font-weight:400; margin-left:6px}
+  .field input{
+    width:100%; min-height:48px;
+    background:rgba(255,255,255,.055); color:var(--ivory);
+    border:1px solid rgba(217,180,92,.35); border-radius:10px;
+    padding:11px 13px; font-size:16px; font-family:inherit;
+    outline:none; -webkit-appearance:none; appearance:none;
+  }
+  .field input::placeholder{color:#7e8fb3; font-size:14px}
+  .field input:focus{border-color:var(--gold); background:rgba(255,255,255,.09); box-shadow:0 0 0 3px rgba(217,180,92,.18)}
+  .form-error{
+    display:none; margin:13px 0 0; padding:10px 12px; border-radius:10px;
+    background:rgba(214,69,56,.14); border:1px solid rgba(240,140,125,.45);
+    color:#ffb4a6; font-size:13px; line-height:1.6;
+  }
+  .form-error.show{display:block}
+  .form-ok{
+    display:none; margin:13px 0 0; padding:10px 12px; border-radius:10px;
+    background:rgba(62,198,184,.12); border:1px solid rgba(62,198,184,.4);
+    color:#a9ece4; font-size:13px; line-height:1.6;
+  }
+  .form-ok.show{display:block}
+  .gen-actions{display:flex; gap:10px; margin-top:15px}
+  .gen-btn{
+    flex:1; position:relative; overflow:hidden;
+    background:linear-gradient(110deg, #b8923e, #e8cd7d 30%, #fff0b8 50%, #e8cd7d 70%, #b8923e);
+    background-size:220% 100%;
+    animation:btnFlow 3.2s linear infinite;
+    color:#231a05; border:0; border-radius:12px;
+    font-size:15.5px; font-weight:700; letter-spacing:.06em;
+    padding:13px 14px;
+    box-shadow:0 10px 24px rgba(217,180,92,.38), 0 0 22px rgba(242,217,140,.22);
+    transition:transform .15s ease;
+  }
+  @keyframes btnFlow{from{background-position:0% 0} to{background-position:220% 0}}
+  .gen-btn:active{transform:scale(.98)}
+  .reset-btn{
+    flex:none; padding:13px 16px;
+    background:transparent; color:var(--ivory-dim);
+    border:1px solid rgba(255,255,255,.25); border-radius:12px;
+    font-size:14px; letter-spacing:.06em;
+  }
+  .gen-panel .fineprint{margin:12px 0 0; font-size:11.5px; color:var(--muted); line-height:1.7}
+
+  /* ---------- holder block on ticket front ---------- */
+  .holder{
+    margin:14px 22px 0;
+    border:1px solid rgba(242,217,140,.42); border-radius:12px;
+    background:linear-gradient(120deg, rgba(62,198,184,.13), rgba(217,180,92,.07));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+    padding:11px 14px 12px;
+    transition:box-shadow .4s ease, border-color .4s ease;
+  }
+  .holder.filled{
+    border-color:rgba(62,198,184,.65);
+    box-shadow:0 0 0 1px rgba(62,198,184,.25), 0 0 24px rgba(62,198,184,.22), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .holder-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px}
+  .holder-head .hl{font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:700; font-size:13px; letter-spacing:.18em; color:var(--gold-2)}
+  .holder-head .hs{
+    font-size:10px; letter-spacing:.12em; color:var(--muted);
+    border:1px solid rgba(255,255,255,.18); border-radius:99px; padding:2px 9px; white-space:nowrap;
+  }
+  .holder.filled .holder-head .hs{color:#0b2b28; background:var(--teal); border-color:var(--teal); font-weight:700}
+  .holder-grid{display:grid; grid-template-columns:.85fr 1.15fr 1.2fr; gap:10px}
+  .holder-grid dt{font-size:10px; letter-spacing:.16em; color:var(--gold); margin:0 0 3px}
+  .holder-grid dd{margin:0; font-size:13.5px; font-weight:700; color:#fff; line-height:1.45; overflow-wrap:anywhere}
+  .holder-grid dd.empty{color:var(--muted); font-weight:400; font-size:12.5px}
+  .holder-hint{margin:9px 0 0; font-size:11.5px; color:var(--muted); line-height:1.65}
+  .holder.filled .holder-hint{display:none}
+  .stub .s-info .t3{font-size:12px; color:var(--gold-2); margin:6px 0 0; line-height:1.6; overflow-wrap:anywhere}
+  .stub .s-info .t3 span{color:var(--muted)}
+  .barcode{max-width:138px}
+  .barcode span{letter-spacing:.1em; overflow-wrap:anywhere; line-height:1.5}
+
+  /* ---------- controls ---------- */
+  .controls{
+    margin-top:22px; width:100%; max-width:430px;
+    display:flex; flex-direction:column; align-items:center; gap:12px;
+    animation:rise .7s .16s ease both;
+  }
+  .flip-btn{
+    width:100%; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    background:linear-gradient(110deg, #b8923e, #e8cd7d 30%, #fff0b8 50%, #e8cd7d 70%, #b8923e);
+    background-size:220% 100%;
+    animation:btnFlow 3.2s linear infinite;
+    color:#231a05; border:0; border-radius:14px;
+    font-size:16px; font-weight:700; letter-spacing:.08em;
+    padding:14px 20px;
+    box-shadow:0 10px 26px rgba(217,180,92,.4), 0 0 26px rgba(242,217,140,.25);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .flip-btn:active{transform:scale(.98)}
+  .flip-btn .ic{font-size:18px; line-height:1}
+  .controls .note{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.7}
+  .controls .note b{color:var(--ivory-dim); font-weight:500}
+
+  .save-tip{
+    margin-top:4px; width:100%; max-width:430px;
+    border:1px solid rgba(255,255,255,.09); border-radius:14px;
+    background:rgba(255,255,255,.03);
+    padding:14px 16px;
+    animation:rise .7s .24s ease both;
+  }
+  .save-tip h3{margin:0 0 6px; font-size:13px; letter-spacing:.12em; color:var(--gold-2); font-weight:700}
+  .save-tip p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.75}
+  .save-tip p b{color:var(--ivory-dim); font-weight:500}
+
+  @media (max-width:380px){
+    .hero h2{font-size:44px}
+    .chapter-chip .nm{font-size:13px}
+    .brand .bname strong{font-size:14px}
+    .brand .admit{display:none}
+  }
+  @media (max-width:380px){
+    .hero h2{font-size:48px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticket{transition:none}
+    .ticket.flipped .face.front,.ticket.flipped .face.back,
+    .ticket:not(.flipped) .face.front,.ticket:not(.flipped) .face.back{transition:visibility 0s linear 0s}
+    .face.front::after,.face.back::after,.chapter-chip::after,.gen-panel::before{animation:none}
+    .dust i{animation:none; opacity:.3}
+    .flip-hint .arrow{animation:none}
+    .intro,.scene,.controls,.save-tip,.gen-panel{animation:none}
+    body::before,.ticket::before,.holo,.ribbons .top,.ribbons .bottom,
+    .hero h2,.hero h2 .thin,.hero::before,.hero::after,
+    .gen-btn,.flip-btn,.barcode .bars::after{animation:none}
+    .sparks{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main class="wrap">
+  <div class="intro">
+    <p class="en">ADMIT ONE · E-TICKET</p>
+    <h1>你的迎新晚会票根</h1>
+    <p>先在下方填写你的信息生成专属票根，再点击票根翻面看完整节目单。</p>
+  </div>
+
+  <section class="gen-panel" aria-label="生成专属票根">
+    <h2>填写信息，<span>生成专属票根</span></h2>
+    <p class="lead">填好后点「生成专属票根」，你的姓名、学号 / 工号和学院会显示到下方票根正面上。</p>
+    <form id="genForm" novalidate>
+      <div class="field">
+        <label for="fName">姓名</label>
+        <input id="fName" name="name" type="text" autocomplete="name" placeholder="例如：张同学" />
+      </div>
+      <div class="field">
+        <label for="fId">学号 / 工号</label>
+        <input id="fId" name="id" type="text" inputmode="text" autocomplete="off" placeholder="填写你的学号或工号，票号会用它生成" />
+      </div>
+      <div class="field">
+        <label for="fCollege">学院<small>可不填</small></label>
+        <input id="fCollege" name="college" type="text" autocomplete="organization" placeholder="不填则显示：计算机科学与技术学院" />
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <p class="form-ok" id="formOk" role="status"></p>
+      <div class="gen-actions">
+        <button class="gen-btn" id="genBtn" type="submit">生成专属票根</button>
+        <button class="reset-btn" id="resetBtn" type="button">重新填写</button>
+      </div>
+    </form>
+    <p class="fineprint">填写的信息只显示在这张票根上，用于留存纪念，不做身份核验，也不会保存或上传；生成后截图保存即可。</p>
+  </section>
+
+  <div class="scene">
+    <div class="ticket" id="ticket" role="button" tabindex="0" aria-label="电子票根，点击翻面查看节目单" aria-pressed="false">
+
+      <!-- ===== FRONT ===== -->
+      <section class="face front" aria-label="票根正面">
+        <div class="holo" aria-hidden="true"></div>
+        <div class="sparks" id="sparks" aria-hidden="true"></div>
+        <div class="ribbons" aria-hidden="true">
+          <svg class="top" viewBox="0 0 600 170" fill="none" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="gTop" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2563eb" stop-opacity="0"/>
+                <stop offset=".35" stop-color="#2b7de0"/>
+                <stop offset=".65" stop-color="#3ec6b8"/>
+                <stop offset="1" stop-color="#d9b45c"/>
+              </linearGradient>
+            </defs>
+            <path d="M-10 130 C 140 30, 300 160, 450 60 S 590 40, 620 70" stroke="url(#gTop)" stroke-width="26" stroke-linecap="round" opacity=".55"/>
+            <path d="M-10 105 C 150 15, 310 140, 460 45 S 595 25, 620 50" stroke="url(#gTop)" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+            <circle cx="470" cy="52" r="2.4" fill="#f2d98c"/><circle cx="520" cy="38" r="1.8" fill="#f2d98c"/><circle cx="425" cy="70" r="1.6" fill="#fff"/>
+          </svg>
+          <svg class="bottom" viewBox="0 0 600 170" fill="none" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="gBot" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#d9b45c"/>
+                <stop offset=".35" stop-color="#3ec6b8"/>
+                <stop offset=".7" stop-color="#2b7de0"/>
+                <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M-20 50 C 130 140, 290 20, 440 110 S 590 130, 620 90" stroke="url(#gBot)" stroke-width="26" stroke-linecap="round" opacity=".5"/>
+            <path d="M-20 72 C 140 155, 300 42, 450 128 S 595 148, 620 112" stroke="url(#gBot)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+            <circle cx="140" cy="112" r="2.2" fill="#f2d98c"/><circle cx="95" cy="128" r="1.6" fill="#f2d98c"/><circle cx="190" cy="92" r="1.5" fill="#fff"/>
+          </svg>
+        </div>
+
+        <div class="face-inner">
+          <div class="brand">
+            <svg class="mark" viewBox="0 0 202 172" aria-hidden="true">
+              <polygon points="0,72 40,46 40,98" fill="#2ad4be"/>
+              <polygon points="30,35 80,0 130,35 80,70" fill="#0b5db3"/>
+              <polygon points="30,105 80,70 130,105 80,140" fill="#0b5db3"/>
+              <polygon points="102,71 152,36 202,71 152,106" fill="#2ad4be"/>
+              <polygon points="102,137 152,102 202,137 152,172" fill="#2ad4be"/>
+            </svg>
+            <div class="bname">
+              <strong>浙江科技大学</strong>
+              <em>计算机科学与技术学院</em>
+              <span>SCHOOL OF COMPUTER SCIENCE AND TECHNOLOGY</span>
+            </div>
+            <div class="admit"><b>电子票根</b>E-TICKET</div>
+          </div>
+
+          <div class="gold-rule" aria-hidden="true"></div>
+
+          <div class="hero">
+            <p class="year">2026<small>WELCOME GALA</small></p>
+            <h2>迎新<span class="thin">晚会</span></h2>
+            <p class="school-line">计算机学院</p>
+            <p class="tagline">代码已就绪，下一行写进青春</p>
+          </div>
+
+          <div class="chapters" aria-label="晚会三篇章">
+            <div class="chapter-chip"><span class="no">第一篇章</span><span class="nm">薪火<span class="dot"> · </span>序启</span></div>
+            <div class="chapter-chip"><span class="no">第二篇章</span><span class="nm">拾光<span class="dot"> · </span>同行</span></div>
+            <div class="chapter-chip"><span class="no">第三篇章</span><span class="nm">笃行<span class="dot"> · </span>向新</span></div>
+          </div>
+
+          <dl class="meta">
+            <div><dt>年度</dt><dd>2026 年</dd></div>
+            <div><dt>场次</dt><dd>迎新专场</dd></div>
+            <div><dt>主办</dt><dd>计算机科学与技术学院</dd></div>
+            <div><dt>入场</dt><dd>请提前入场就座</dd></div>
+          </dl>
+
+          <div class="holder" id="holderBlock">
+            <div class="holder-head"><span class="hl">持票人</span><span class="hs" id="holderStatus">尚未生成</span></div>
+            <dl class="holder-grid">
+              <div><dt>姓名</dt><dd class="empty" id="holderName">待填写</dd></div>
+              <div><dt>学号 / 工号</dt><dd class="empty" id="holderId">待填写</dd></div>
+              <div><dt>学院</dt><dd class="empty" id="holderCollege">待填写</dd></div>
+            </dl>
+            <p class="holder-hint" id="holderHint">还没有生成专属票根：在上方填写姓名与学号 / 工号，再点「生成专属票根」，这里会换成你自己的信息。</p>
+          </div>
+
+          <div class="spacer"></div>
+
+          <div class="perf" aria-hidden="true"></div>
+          <div class="stub">
+            <div class="s-info">
+              <p class="t1">副券 · 留存纪念</p>
+              <p class="t3" id="stubHolder"><span>持票人：</span>待填写</p>
+              <p class="t2">具体<b>日期、时间与地点</b>以学院正式通知为准，请提前入场就座。</p>
+            </div>
+            <div class="barcode" aria-hidden="true">
+              <div class="bars"></div>
+              <span id="barcodeNo">NO. 2026·CS</span>
+            </div>
+          </div>
+
+          <button class="flip-hint" type="button" data-flip>点击翻面，看完整节目单 <span class="arrow">→</span></button>
+        </div>
+      </section>
+
+      <!-- ===== BACK ===== -->
+      <section class="face back" aria-label="节目单" aria-hidden="true">
+        <div class="holo" aria-hidden="true"></div>
+        <div class="face-inner">
+          <div class="back-head">
+            <p class="en">PROGRAMME</p>
+            <h2>节目单</h2>
+            <p>2026 计算机学院迎新晚会 · 全场节目一览</p>
+          </div>
+          <div class="gold-rule" aria-hidden="true"></div>
+
+          <div class="back-scroll" id="backScroll">
+            <div class="prog">
+              <div class="opening-card">
+                <p class="k">开场</p>
+                <p class="w">《象王行》</p>
+                <p class="b">浙江艺术职业学院青年实验乐团</p>
+              </div>
+            </div>
+
+            <div class="prog">
+              <div class="prog-head"><span class="k">第一篇章 · 薪火序启</span><span class="line"></span><span class="cnt">5 个环节</span></div>
+              <ol>
+                <li><span class="idx">01</span><span class="name">领导致辞</span></li>
+                <li><span class="idx">02</span><span class="name">杰出校友致辞</span></li>
+                <li><span class="idx">03</span><span class="name">街舞 <span class="work">《focus》</span></span></li>
+                <li class="event"><span class="idx">04</span><span class="name">颁奖 1</span><span class="tag">颁奖</span></li>
+                <li class="event"><span class="idx">05</span><span class="name">抽奖</span><span class="tag">互动</span></li>
+              </ol>
+            </div>
+
+            <div class="prog">
+              <div class="prog-head"><span class="k">第二篇章 · 拾光同行</span><span class="line"></span><span class="cnt">5 个环节</span></div>
+              <ol>
+                <li><span class="idx">06</span><span class="name">独唱 <span class="work">《小小虫》</span></span></li>
+                <li><span class="idx">07</span><span class="name">艺术团器乐</span></li>
+                <li><span class="idx">08</span><span class="name">歌曲串烧</span></li>
+                <li class="event"><span class="idx">09</span><span class="name">颁奖 2</span><span class="tag">颁奖</span></li>
+                <li class="event"><span class="idx">10</span><span class="name">抽奖</span><span class="tag">互动</span></li>
+              </ol>
+            </div>
+
+            <div class="prog">
+              <div class="prog-head"><span class="k">第三篇章 · 笃行向新</span><span class="line"></span><span class="cnt">7 个环节</span></div>
+              <ol>
+                <li><span class="idx">11</span><span class="name">双人对唱 <span class="work">《是妈妈是女儿》</span></span></li>
+                <li><span class="idx">12</span><span class="name">乐队 <span class="work">《那些你很冒险的梦》</span></span></li>
+                <li><span class="idx">13</span><span class="name">街舞 <span class="work">《neon》</span></span></li>
+                <li class="event"><span class="idx">14</span><span class="name">颁奖 3</span><span class="tag">颁奖</span></li>
+                <li class="event"><span class="idx">15</span><span class="name">抽奖</span><span class="tag">互动</span></li>
+                <li><span class="idx">16</span><span class="name">新年日历展示</span></li>
+                <li><span class="idx">17</span><span class="name">辅导员合唱 <span class="work">《我的未来式》</span></span></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="back-foot">
+            <p>压轴 · 辅导员合唱 <b>《我的未来式》</b>，与全体新生一起收尾。</p>
+            <button class="flip-hint" type="button" data-flip style="padding:4px 8px">← 返回票根正面</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="flip-btn" id="flipBtn" type="button" aria-controls="ticket">
+      <span class="ic" aria-hidden="true">⇋</span><span id="flipBtnText">翻面 · 看节目单</span>
+    </button>
+    <p class="note">点<b>票根任意位置</b>也能翻面 · 背面节目单可上下滑动看全</p>
+  </div>
+
+  <div class="save-tip">
+    <h3>使用提示</h3>
+    <p>生成专属票根后可直接<b>截图保存</b>，发朋友圈或班级群留念。晚会<b>日期、时间、地点</b>以学院正式通知为准；票面上的姓名与学号 / 工号只是你填写后显示的信息，<b>不做身份核验</b>。</p>
+  </div>
+</main>
+
+<script>
+  (function(){
+    var ticket = document.getElementById('ticket');
+    var btn = document.getElementById('flipBtn');
+    var btnText = document.getElementById('flipBtnText');
+    var backScroll = document.getElementById('backScroll');
+    var flipped = false;
+
+    var frontFace = ticket.querySelector('.face.front');
+    var backFace = ticket.querySelector('.face.back');
+    function setFlip(v){
+      flipped = v;
+      // never let a leftover inline tilt transform fight the flip class
+      ticket.style.transform = '';
+      ticket.classList.toggle('flipped', flipped);
+      if (frontFace) frontFace.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+      if (backFace) backFace.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+      ticket.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      ticket.setAttribute('aria-label', flipped ? '节目单，点击翻回票根正面' : '电子票根，点击翻面查看节目单');
+      btnText.textContent = flipped ? '翻回 · 看票根正面' : '翻面 · 看节目单';
+      if (flipped && backScroll) backScroll.scrollTop = 0;
+    }
+    function toggle(){ setFlip(!flipped); }
+
+    ticket.addEventListener('click', function(e){
+      // let the scroll area on the back scroll without flipping on drag taps on links/buttons handled below
+      if (e.target.closest('[data-flip]')) { toggle(); return; }
+      // clicks inside the scrollable programme shouldn't flip accidentally when user is scrolling on touch;
+      // a simple click (not on the back-scroll content) still flips via the dedicated buttons.
+      if (flipped && e.target.closest('.back-scroll')) return;
+      toggle();
+    });
+    ticket.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+    btn.addEventListener('click', toggle);
+
+    // tilt + holographic foil follows the pointer (desktop) and touch drag (mobile)
+    var scene = ticket.parentElement;
+    var fine = window.matchMedia('(pointer: fine)').matches;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setFoil(clientX, clientY){
+      var r = scene.getBoundingClientRect();
+      var px = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+      var py = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
+      ticket.style.setProperty('--mx', (px * 100) + '%');
+      ticket.style.setProperty('--my', (py * 100) + '%');
+      return { x: px - 0.5, y: py - 0.5 };
+    }
+    if (!reduced) {
+      scene.addEventListener('pointermove', function(e){
+        var p = setFoil(e.clientX, e.clientY);
+        if (!fine || flipped) return;
+        ticket.style.transform = 'rotateY(' + (p.x * 10) + 'deg) rotateX(' + (-p.y * 8) + 'deg)';
+      });
+      scene.addEventListener('pointerleave', function(){
+        ticket.style.transform = '';
+        ticket.style.setProperty('--mx', '50%');
+        ticket.style.setProperty('--my', '38%');
+      });
+      // clear inline tilt when flipping so the class transform takes over cleanly
+      btn.addEventListener('click', function(){ ticket.style.transform = ''; });
+      ticket.addEventListener('click', function(){ ticket.style.transform = ''; });
+    }
+
+    // ---------- personalised ticket generation (in-memory only, nothing saved) ----------
+    var DEFAULT_COLLEGE = '计算机科学与技术学院';
+    var form = document.getElementById('genForm');
+    var fName = document.getElementById('fName');
+    var fId = document.getElementById('fId');
+    var fCollege = document.getElementById('fCollege');
+    var formError = document.getElementById('formError');
+    var formOk = document.getElementById('formOk');
+    var resetBtn = document.getElementById('resetBtn');
+    var holderBlock = document.getElementById('holderBlock');
+    var holderStatus = document.getElementById('holderStatus');
+    var holderName = document.getElementById('holderName');
+    var holderId = document.getElementById('holderId');
+    var holderCollege = document.getElementById('holderCollege');
+    var stubHolder = document.getElementById('stubHolder');
+    var barcodeNo = document.getElementById('barcodeNo');
+
+    function showError(msg, field){
+      formOk.classList.remove('show'); formOk.textContent = '';
+      formError.textContent = msg; formError.classList.add('show');
+      if (field) field.focus();
+    }
+    function clearMessages(){
+      formError.classList.remove('show'); formError.textContent = '';
+      formOk.classList.remove('show'); formOk.textContent = '';
+    }
+    function setHolder(dd, value){
+      dd.textContent = value;
+      dd.classList.remove('empty');
+    }
+    var sparksEl = document.getElementById('sparks');
+    function burstSparks(){
+      if (reduced || !sparksEl) return;
+      sparksEl.innerHTML = '';
+      ticket.classList.remove('just-generated');
+      // force reflow so the halo animation restarts
+      void ticket.offsetWidth;
+      ticket.classList.add('just-generated');
+      for (var i = 0; i < 22; i++) {
+        var s = document.createElement('i');
+        var ang = (Math.PI * 2 * i) / 22 + Math.random() * .35;
+        var dist = 90 + Math.random() * 150;
+        s.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+        s.style.setProperty('--dy', (Math.sin(ang) * dist - 30) + 'px');
+        s.style.animationDelay = (Math.random() * .12) + 's';
+        sparksEl.appendChild(s);
+      }
+      setTimeout(function(){
+        sparksEl.innerHTML = '';
+        ticket.classList.remove('just-generated');
+      }, 1300);
+    }
+    function resetHolder(){
+      [holderName, holderId, holderCollege].forEach(function(dd){
+        dd.textContent = '待填写'; dd.classList.add('empty');
+      });
+      holderBlock.classList.remove('filled');
+      holderStatus.textContent = '尚未生成';
+      stubHolder.innerHTML = '<span>持票人：</span>待填写';
+      barcodeNo.textContent = 'NO. 2026·CS';
+    }
+
+    if (form) {
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var name = fName.value.trim();
+        var id = fId.value.trim();
+        var college = fCollege.value.trim() || DEFAULT_COLLEGE;
+        if (!name) { showError('请先填写姓名，再生成专属票根。', fName); return; }
+        if (!id) { showError('请先填写学号 / 工号，再生成专属票根。票号会用你填写的学号 / 工号生成，不会用假编号代替。', fId); return; }
+        clearMessages();
+        setHolder(holderName, name);
+        setHolder(holderId, id);
+        setHolder(holderCollege, college);
+        holderBlock.classList.add('filled');
+        holderStatus.textContent = '专属票根已生成';
+        stubHolder.innerHTML = '';
+        var stubLabel = document.createElement('span');
+        stubLabel.textContent = '持票人：';
+        stubHolder.appendChild(stubLabel);
+        stubHolder.appendChild(document.createTextNode(name + ' · ' + id));
+        barcodeNo.textContent = 'NO. 2026·' + id;
+        formOk.textContent = '已生成 ' + name + ' 的专属票根，票号 NO. 2026·' + id + '。信息只显示在这张票根上，截图保存即可；点票根仍可翻面看节目单。';
+        formOk.classList.add('show');
+        if (flipped) setFlip(false);
+        burstSparks();
+        var sceneEl = ticket.parentElement;
+        if (sceneEl && sceneEl.scrollIntoView) {
+          sceneEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        }
+      });
+      [fName, fId, fCollege].forEach(function(input){
+        input.addEventListener('input', function(){
+          if (formError.classList.contains('show')) clearMessages();
+        });
+      });
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function(){
+        if (form) form.reset();
+        clearMessages();
+        resetHolder();
+        if (flipped) setFlip(false);
+        if (fName) fName.focus();
+      });
+    }
+  })();
+</script>
+</body>
+</html>
